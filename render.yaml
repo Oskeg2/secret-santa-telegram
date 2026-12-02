@@ -1,0 +1,16 @@
+services:
+  - type: worker
+    name: secret-santa-telegram
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATA_FILE
+        value: /var/data/secret-santa.json
+    disk:
+      name: secret-santa-data
+      mountPath: /var/data
+      sizeGB: 1
