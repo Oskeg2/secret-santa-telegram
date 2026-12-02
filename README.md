@@ -1,49 +1,29 @@
-# 🎅 Secret Santa Telegram Bot
+# 🎅 Secret Santa Telegram
 
-A Telegram bot for running Secret Santa games. Participants join through a personal invite link, the organizer starts the draw, and everyone receives their recipient privately.
+Анимированное Telegram Mini App + бот для проведения «Тайного Санты».
 
-## Features
+## Что умеет
+- Создавать комнаты и приглашать друзей по ссылке или коду
+- Показывать список участников
+- Запускать жеребьёвку организатором
+- Исключать назначение участника самому себе
+- Отправлять каждому его результат в личные сообщения бота
+- Хранить данные в PostgreSQL
+- Проверять подпись Telegram Mini App перед доступом к API
 
-- Create a Secret Santa game in a private chat with the bot
-- Share a unique invite link with friends
-- Join with one tap
-- View the participant list
-- Remove participants before the draw
-- Run a random draw with no one assigned to themselves
-- Send each participant their recipient in a private Telegram message
-- Persistent JSON storage on a Render disk
+## Деплой на Render
+1. Открой Render и выбери **New → Blueprint**.
+2. Подключи репозиторий `Oskeg2/secret-santa-telegram`. Render прочитает `render.yaml` и создаст Web Service и PostgreSQL.
+3. В Environment сервиса добавь:
+   - `BOT_TOKEN` — токен, полученный у [@BotFather](https://t.me/BotFather)
+   - `BOT_USERNAME` — username бота без символа @
+   - `WEBAPP_URL` — публичный HTTPS-адрес созданного Render Web Service, например `https://secret-santa-telegram.onrender.com`
+4. Нажми Deploy. После изменения переменных перезапусти сервис.
+5. В чате с @BotFather выполни `/setmenubutton`, выбери своего бота, укажи тот же HTTPS URL и название кнопки «Открыть Санту».
+6. Открой бота в Telegram и нажми Start.
 
-## Run locally
+## Важно
+Каждый участник должен хотя бы один раз открыть бота и нажать Start — Telegram не разрешает боту первым начинать личный диалог. Не публикуй `BOT_TOKEN` и не добавляй его в GitHub.
 
-1. Create a bot with [@BotFather](https://t.me/BotFather) and copy its token.
-2. Install Node.js 20 or newer.
-3. Run:
-
-```bash
-npm install
-BOT_TOKEN=your_telegram_bot_token npm start
-```
-
-On Windows PowerShell:
-
-```powershell
-$env:BOT_TOKEN="your_telegram_bot_token"
-npm start
-```
-
-## Deploy on Render
-
-1. Push this repository to GitHub.
-2. In Render choose **New → Blueprint** and select this repository (or create a Background Worker manually).
-3. Render reads `render.yaml`. Add the secret `BOT_TOKEN` in the service environment.
-4. Keep the persistent disk mounted at `/var/data`.
-5. Deploy. The service must stay running as a **Background Worker**, not a Static Site.
-
-## Bot commands
-
-- `/start` — open the bot
-- `/new` — create a new game
-- `/help` — show instructions
-- `/cancel` — cancel the current game (organizer only)
-
-**Important:** each participant must open the bot and press Start before the draw, otherwise Telegram may prevent the bot from sending them a private message.
+## Локальный запуск
+Нужны Node.js 20+ и PostgreSQL. Выполни `npm install`, задай `BOT_TOKEN`, `BOT_USERNAME`, `WEBAPP_URL` и `DATABASE_URL`, затем `npm start`.
